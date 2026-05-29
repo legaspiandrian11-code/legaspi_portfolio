@@ -698,9 +698,25 @@ a {
 .project-image-frame {
   border-radius: 6px !important;
   position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 !important;
+  background: #efe8ca;
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.42),
     0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.project-image-frame.image-cover {
+  background: linear-gradient(135deg, #e8e0c4 0%, #f7f2df 45%, #ddd3b0 100%);
+}
+
+.project-image-frame.image-contain {
+  background: linear-gradient(135deg, #171717 0%, #2a2a2a 45%, #111111 100%);
 }
 
 .portrait-frame::after,
@@ -741,6 +757,28 @@ a {
 .archive-card img,
 .case-study-link svg {
   transition: transform 360ms var(--portfolio-ease), filter 360ms var(--portfolio-ease);
+}
+
+.project-image-frame img,
+.project-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-image-cover {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-image-contain,
+.project-image-frame.image-contain img {
+  object-fit: contain;
+  object-position: center center;
+  background: #111;
 }
 
 .case-study-link {
@@ -1100,7 +1138,8 @@ a {
   }
 
   .project-image-frame {
-    min-height: 210px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
   }
 
   .archive-grid {
@@ -1536,21 +1575,31 @@ a {
 
   .project-image-frame {
     margin-bottom: 1.25rem !important;
+    aspect-ratio: 16 / 10;
+    max-height: 220px;
+    padding: 0 !important;
   }
 
   .project-image {
     width: 100%;
     max-width: 100%;
-    height: auto !important;
-    object-fit: contain;
-    height: clamp(170px, 54vw, 260px) !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: top center;
   }
 
   .project-image-frame img {
     width: 100%;
     max-width: 100%;
-    height: auto !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+  }
+
+  .project-image-frame.image-contain img,
+  .project-image-contain {
     object-fit: contain !important;
+    object-position: center center !important;
   }
 
   .project-title {

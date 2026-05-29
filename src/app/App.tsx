@@ -1209,24 +1209,22 @@ function FeaturedWorksSection() {
 
               {/* Placeholder panel until systems images are added */}
               <div
-                className="project-image-frame mb-8 overflow-hidden border-[2.5px] border-gray-400 rounded-sm"
+                className={`project-image-frame mb-8 overflow-hidden border-[2.5px] border-gray-400 rounded-sm ${project.fit === 'contain' ? 'image-contain' : 'image-cover'}`}
                 style={{
-                  height: 'clamp(190px, 22vw, 250px)',
-                  padding: '0.75rem',
-                  background: 'linear-gradient(135deg, #e8e0c4 0%, #f7f2df 45%, #ddd3b0 100%)',
+                  background: project.fit === 'contain'
+                    ? 'linear-gradient(135deg, #171717 0%, #2A2A2A 45%, #111111 100%)'
+                    : 'linear-gradient(135deg, #e8e0c4 0%, #f7f2df 45%, #ddd3b0 100%)',
                   boxShadow: `inset 0 0 0 1px rgba(255,255,255,0.5),
                               0 4px 12px rgba(0,0,0,0.12)`
                 }}
               >
                 {project.image ? (
-                  <div className="w-full h-full bg-white overflow-hidden border border-black/10">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className={`w-full h-full ${project.fit === 'contain' ? 'object-contain' : 'object-cover'}`}
-                      style={{ display: 'block' }}
-                    />
-                  </div>
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className={`project-image ${project.fit === 'contain' ? 'project-image-contain' : 'project-image-cover'}`}
+                    style={{ display: 'block' }}
+                  />
                 ) : (
                   <div
                     className="w-full h-full border-2 border-dashed border-black/30 bg-white/80 flex items-center justify-center text-center px-6"
