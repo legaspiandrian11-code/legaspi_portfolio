@@ -151,13 +151,13 @@ export default function App() {
               letterSpacing: '0.5px'
             }}
             whileHover={{
-              x: isActive ? -12 : -8,
+              x: isActive ? -6 : -4,
               scale: 1.03,
               boxShadow: '0 10px 22px rgba(0,0,0,0.34), inset 0 -2px 4px rgba(0,0,0,0.15)'
             }}
             whileTap={{ scale: 0.98 }}
             initial={{ x: 20, opacity: 0 }}
-            animate={{ x: isActive ? -8 : 0, opacity: 1 }}
+            animate={{ x: isActive ? -4 : 0, opacity: 1 }}
             transition={{
               delay: isActive ? 0 : 0.1 * index,
               duration: 0.26,
@@ -753,7 +753,7 @@ function HeroSection() {
 
 function AboutSection() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: true, amount: 0.08 });
 
   return (
     <section id="about" className="scrapbook-section about-section min-h-screen flex items-center justify-center py-16" ref={ref}>
@@ -1009,7 +1009,7 @@ function AboutSection() {
 
 function FeaturedWorksSection() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const isInView = useInView(ref, { once: true, amount: 0.08 });
 
   const systemsImages = [
     new URL('../../images/works/systems/system1.png', import.meta.url).href,
@@ -1282,7 +1282,7 @@ function FeaturedWorksSection() {
 
 function WorkArchiveSection() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: true, amount: 0.08 });
 
   const archiveItems = [
     { label: 'Experimental Poster', category: 'TYPE PLAY', image: art1 },
@@ -1484,7 +1484,7 @@ function WorkArchiveSection() {
 
 function SkillsSection() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: true, amount: 0.08 });
 
   const technicalSkills = [
     'Graphic Design', 'Web Design', 'UI / UX', 'HTML', 'CSS', 'JavaScript',
@@ -1726,7 +1726,7 @@ function SkillsSection() {
 
 function ContactSection() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: true, amount: 0.08 });
 
   return (
     <section id="contact" className="scrapbook-section contact-section min-h-screen flex items-center justify-center py-16" ref={ref}>
